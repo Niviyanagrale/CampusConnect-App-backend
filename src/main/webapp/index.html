@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusConnect — Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- BACKGROUND GRID -->
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">CC</span>
+      <span class="nav-name">CampusConnect</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="add-student.html" class="nav-link">Add Student</a>
+      <a href="view-students.html" class="nav-link">View All</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <main class="hero">
+    <div class="hero-tag">Student Management System</div>
+    <h1 class="hero-title">
+      Manage your<br/>
+      <em>campus community</em><br/>
+      with ease.
+    </h1>
+    <p class="hero-sub">CampusConnect brings student records, enrollment data, and course management into one clean, fast interface — built with Java, JDBC &amp; PostgreSQL.</p>
+
+    <div class="hero-actions">
+      <a href="add-student.html" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Add Student
+      </a>
+      <a href="view-students.html" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        View Students
+      </a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card">
+        <div class="stat-number" id="totalStudents">—</div>
+        <div class="stat-label">Total Students</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalCourses">—</div>
+        <div class="stat-label">Courses</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="recentAdds">—</div>
+        <div class="stat-label">Added Today</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FEATURE CARDS -->
+  <section class="features">
+    <div class="feature-card" onclick="window.location='add-student.html'">
+      <div class="feature-icon">✦</div>
+      <h3>Add Student</h3>
+      <p>Enroll a new student with their course, year, contact details and more.</p>
+      <span class="feature-link">Get started →</span>
+    </div>
+    <div class="feature-card" onclick="window.location='view-students.html'">
+      <div class="feature-icon">◈</div>
+      <h3>View &amp; Search</h3>
+      <p>Browse all students, filter by course or year, search by name.</p>
+      <span class="feature-link">Explore →</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⟳</div>
+      <h3>Edit Records</h3>
+      <p>Update student information inline. Changes persist to PostgreSQL instantly.</p>
+      <span class="feature-link">In view page →</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⊘</div>
+      <h3>Delete Entry</h3>
+      <p>Remove outdated student records safely with confirmation dialogs.</p>
+      <span class="feature-link">In view page →</span>
+    </div>
+  </section>
+
+  <!-- TECH STACK BANNER -->
+  <section class="tech-banner">
+    <div class="tech-label">Built with</div>
+    <div class="tech-pills">
+      <span class="pill">Java Servlets</span>
+      <span class="pill">JDBC</span>
+      <span class="pill">PostgreSQL</span>
+      <span class="pill">HTML5</span>
+      <span class="pill">CSS3</span>
+      <span class="pill">JavaScript</span>
+      <span class="pill">OOP</span>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  <script>
+    // Load live stats from backend
+    loadStats();
+    async function loadStats() {
+      try {
+        const res = await fetch('/CampusConnect/api/students/stats');
+        const data = await res.json();
+        document.getElementById('totalStudents').textContent = data.total;
+        document.getElementById('totalCourses').textContent = data.courses;
+        document.getElementById('recentAdds').textContent = data.today;
+      } catch {
+        // Fallback demo values when backend not running
+        document.getElementById('totalStudents').textContent = '0';
+        document.getElementById('totalCourses').textContent = '0';
+        document.getElementById('recentAdds').textContent = '0';
+      }
+    }
+  </script>
+</body>
+</html>
