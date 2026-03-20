@@ -1,9 +1,6 @@
 package com.campusconnect.model;
 
-/**
- * Student entity — represents a student record in the database.
- * Demonstrates OOP: encapsulation via private fields + getters/setters.
- */
+
 public class Student {
 
     private int    id;
@@ -59,10 +56,7 @@ public class Student {
 
     // ---- Validation helper ----
 
-    /**
-     * Basic field validation before DB insert.
-     * Demonstrates encapsulation — logic lives in the model.
-     */
+   
     public boolean isValid() {
         return name   != null && !name.trim().isEmpty()  &&
                 email  != null && !email.trim().isEmpty() &&
