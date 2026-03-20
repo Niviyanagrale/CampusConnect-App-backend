@@ -7,29 +7,10 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * StudentDAO — Data Access Object.
- *
- * Responsibility: All SQL DML and DQL against the students table.
- * Demonstrates:
- *   • OOP — encapsulation of all DB logic in one class
- *   • JDBC — PreparedStatement to prevent SQL injection
- *   • SQL DML — INSERT, UPDATE, DELETE
- *   • SQL DQL — SELECT with WHERE, ORDER BY, LIKE
- */
+
 public class StudentDAO {
 
-    // ──────────────────────────────────────────
-    //  CREATE — INSERT INTO students
-    // ──────────────────────────────────────────
-
-    /**
-     * INSERT a new student record.
-     * SQL DML: INSERT with RETURNING id
-     *
-     * @param student Student object to persist
-     * @return generated id, or -1 on failure
-     */
+  
     public int addStudent(Student student) throws SQLException {
         // DML: INSERT
         String sql = "INSERT INTO students (name, email, phone, course, year, address) "
@@ -51,14 +32,6 @@ public class StudentDAO {
         return -1;
     }
 
-    // ──────────────────────────────────────────
-    //  READ — SELECT queries
-    // ──────────────────────────────────────────
-
-    /**
-     * Fetch ALL students.
-     * SQL DQL: SELECT * FROM students ORDER BY id
-     */
     public List<Student> getAllStudents() throws SQLException {
         // DQL: SELECT all
         String sql = "SELECT * FROM students ORDER BY id DESC";
@@ -204,16 +177,7 @@ public class StudentDAO {
         }
     }
 
-    // ──────────────────────────────────────────
-    //  DELETE — DELETE FROM students
-    // ──────────────────────────────────────────
-
-    /**
-     * Delete a student by ID.
-     * SQL DML: DELETE with WHERE clause
-     *
-     * @return rows affected (1 = success, 0 = not found)
-     */
+    
     public int deleteStudent(int id) throws SQLException {
         // DML: DELETE
         String sql = "DELETE FROM students WHERE id = ?";
